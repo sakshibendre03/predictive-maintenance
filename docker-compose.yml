@@ -1,0 +1,30 @@
+services:
+  inference-api:
+    build: .
+    container_name: pm-inference-api
+    command: uvicorn src.api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - ALERT_WEBHOOK_URL=${ALERT_WEBHOOK_URL:-}
+      - ALERT_THRESHOLD=0.70
+
+  sensor-stream:
+    build: .
+    container_name: pm-sensor-stream
+    command: python src/stream_simulator.py
+    environment:
+      - API_URL=http://inference-api:8000
+    depends_on:
+      - inference-api
+
+  dashboard:
+    build: .
+    container_name: pm-dashboard
+    command: streamlit run src/dashboard.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://inference-api:8000
+    depends_on:
+      - inference-api

@@ -63,3 +63,9 @@ predictive-maintenance/
 * **Backend API:** FastAPI, Uvicorn
 * **Dashboard UI:** Streamlit
 * **DevOps & Containerization:** Docker, Docker Compose
+
+## Outputs
+<img width="940" height="505" alt="image" src="https://github.com/user-attachments/assets/3c672244-7b06-4046-a29c-73eb29323009" />
+<img width="940" height="505" alt="image" src="https://github.com/user-attachments/assets/1ac4542b-0d0f-4802-a334-bb000f7ead86" />
+<img width="943" height="501" alt="image" src="https://github.com/user-attachments/assets/0529c457-a435-4869-9730-615255996690" />
+
